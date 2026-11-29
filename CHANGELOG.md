@@ -35,12 +35,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Activities: your latest personal events from all spaces - a mention of you or of your role, a reply to you, a
   reaction to your message, a reply in a thread you follow and a missed call - and the activities the server publishes
   itself, with a `title`, a `description` and a `link`. Private conversations keep their own unread state: apart from a
-  missed call they make no activities. Bots have none: their `GetActivities` and `UpdateActivity` fail with
-  `UserTypeException`. The protocol: the `GetActivities` command answered with `Activities` - up to 20 `Activity`
+  missed call they make no activities. Bots have none: their `GetActivities` and `UpdateActivities` fail with
+  `ErrorCode.UserType`. The protocol: the `GetActivities` command answered with `Activities` - up to 20 `Activity`
   objects, newest first, and the `seenAt` time; with `withMessages` also the messages they point at and their actors
-  (`users`), which are empty otherwise. The `UpdateActivity` command (`seenAt` marks the list as seen, `clear` empties
-  it) is answered with `ActivityUpdated`, which every session of the user gets. The event `NewActivity` carries the
-  new activity with its `message` and its actor (`users`), `ActivityDeleted` an activity the server deleted. Activities
+  (`users`), which are empty otherwise. The `UpdateActivities` command (`seenAt` marks the list as seen, `clear`
+  empties it) is answered with `ActivityUpdated`, which the other sessions of the user get as an event. The event
+  `NewActivity` carries the new activity with its `message` and its actor (`users`), `ActivityDeleted` an activity the
+  server deleted. Activities
   of one group (`groupKey`: reactions to one message, replies in one thread) join while unseen: `count` grows,
   `actorIds` keeps the last three and `messageId` points at the newest message. `Activity.isRead` is set once the
   message of the activity is acknowledged (`Ack`; reactions excepted); a live `NewActivity` of a message comes a few
