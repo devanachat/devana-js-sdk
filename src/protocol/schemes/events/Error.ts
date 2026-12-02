@@ -10,6 +10,7 @@ export interface Error {
 }
 
 export enum ErrorCode {
+    AccessDenied = 'AccessDeniedException',
     Authentication = 'AuthenticationException',
     CallFull = 'CallFullException',
     CallMode = 'CallModeException',
@@ -20,6 +21,7 @@ export enum ErrorCode {
     InvalidSearchQuery = 'InvalidSearchQueryException',
     MessageSearchUnavailable = 'MessageSearchUnavailableException',
     MessageNotFound = 'MessageNotFoundException',
+    MissingScope = 'MissingScopeException',
     ReactionExistsAlready = 'ReactionExistsAlreadyException',
     RoomIgnored = 'RoomIgnoredException',
     RoomNotFound = 'RoomNotFoundException',

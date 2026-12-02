@@ -23,6 +23,11 @@ export interface MessageAuthor {
     color?: string;
 }
 
+export interface MessageApp {
+    name: string;
+    domain: string;
+}
+
 export interface Message {
     id: string;
     location: ChatLocation;
@@ -39,4 +44,5 @@ export interface Message {
     editedAt?: string | null;
     replyTo?: string | null;
     embed?: MessageEmbed | null;
+    app?: MessageApp | null;
 }

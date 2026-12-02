@@ -97,6 +97,18 @@ describe('MessageUpdated', () => {
         expect(topics.get(TOPIC).lastMessage.embed.type).toBe('Link');
     });
 
+    test('an edit by an application marks the loaded message and the last message of the topic with it', async () => {
+        const {client, tracker, window} = await setup();
+        const app = {name: 'Claude', domain: 'claude.ai'};
+
+        client.emit('NewMessage', {message: message('m1', {app: null})} as any);
+        client.emit('MessageUpdated', {message: message('m1', {content: 'poprawione', app})} as any);
+
+        const topics = await tracker.rooms.getTopics(ROOM);
+        expect(window.get('m1').app).toEqual(app);
+        expect(topics.get(TOPIC).lastMessage.app).toEqual(app);
+    });
+
     test('an edit of a loaded original refreshes its replies', async () => {
         const {client, window} = await setup();
         const changed: string[][] = [];

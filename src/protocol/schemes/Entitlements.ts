@@ -53,6 +53,7 @@ export enum SpaceFeature {
     StorageLimit = 'space.storage.limit',
     StorageSingleFileLimit = 'space.storage.single_file_limit',
     AccessWhitelist = 'space.access.whitelist',
+    AccessAppsBlock = 'space.access.apps_block',
     SearchRange = 'space.search.range',
     ContentExport = 'space.content.export',
     ContentAuditLog = 'space.content.auditlog',

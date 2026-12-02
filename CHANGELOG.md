@@ -67,6 +67,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   users in the background.
 - `SetSpaceOrganization` refuses to detach or move away the last space of an organization (`LastSpace`) unless
   `deleteOrganization` is `true`; then the emptied organization is deleted, as when its last space is deleted.
+- Applications acting for a user through OAuth: `Message.app` (`MessageApp`: `name`, `domain`) names the application
+  that sent the message, or edited it for its author; `null` or absent for a person or a bot. It comes with every
+  message: `NewMessage`, `MessageUpdated`, history, search, activities and saved items.
+- `SpaceFlag.AppsBlocked`: the owner of the space keeps applications out of it. Turning it on takes a plan with
+  `SpaceFeature.AccessAppsBlock`; turning it off is always possible.
+- `ErrorCode.MissingScope`: the application was not given the scope a command needs, named by the subcode (`read`,
+  `write`, `private`, `account`, `manage` or `moderate`). `ErrorCode.AccessDenied` comes with the subcodes `NotForApps`
+  (the command, or a WebSocket connection, is closed to applications) and `AppsBlocked` (the space blocks applications).
 
 ### Changed
 

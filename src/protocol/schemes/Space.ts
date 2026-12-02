@@ -14,6 +14,7 @@ export enum SpaceFlag {
     EmoticonsUsableOutside = 1 << 2,
     GuestsBlocked = 1 << 3,
     VpnBlocked = 1 << 4,
+    AppsBlocked = 1 << 5,
 }
 
 export interface Space {

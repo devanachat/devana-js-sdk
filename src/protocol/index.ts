@@ -1,5 +1,5 @@
 import {Envelope} from "./schemes/Envelope";
-import {Message, MessageType, MessageAuthor, MessageMentions} from "./schemes/Message";
+import {Message, MessageApp, MessageType, MessageAuthor, MessageMentions} from "./schemes/Message";
 import {
     MessageEmbed, MessageEmbedType, MessageEmbedFlag, SendableEmbed, EmbedTone, EmbedComponent, EmbedContainer,
     EmbedColumns, EmbedColumn, EmbedSeparator, EmbedText, EmbedMedia, EmbedMediaItem, EmbedPlayer, EmbedButton,
@@ -263,6 +263,7 @@ export type {
     MessageType,
     MessageAuthor,
     MessageMentions,
+    MessageApp,
     Role,
     RoleIcon,
     Room,
