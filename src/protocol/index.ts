@@ -120,6 +120,10 @@ import {Unban} from "./schemes/commands/Unban";
 import {GetBans} from "./schemes/commands/GetBans";
 import {BanObject} from "./schemes/BanObject";
 import {Bans} from "./schemes/events/Bans";
+import {JustifyBan} from "./schemes/commands/JustifyBan";
+import {
+    AccessObstacle, BanEffect, BanFinding, BanFindingSource, BanJustification, PermissionLayerName,
+} from "./schemes/events/BanJustification";
 import {Kick} from "./schemes/commands/Kick";
 import {LeaveReason} from "./schemes/LeaveReason";
 import {GetClientData} from "./schemes/commands/GetClientData";
@@ -291,6 +295,11 @@ export type {
     Emoticon,
     PermissionOverwritesTarget,
     BanObject,
+    BanFinding,
+    BanFindingSource,
+    BanEffect,
+    AccessObstacle,
+    PermissionLayerName,
     LeaveReason,
     UserRelationship,
     UserRelationshipType,
@@ -407,6 +416,7 @@ export type {
     EmoticonDeleted,
     NewEmoticon,
     Bans,
+    BanJustification,
     ClientData,
     SpaceSummaryEvent,
     SpaceSummaryRestriction,
@@ -503,6 +513,7 @@ export type {
     Ban,
     Unban,
     GetBans,
+    JustifyBan,
     Kick,
     GetClientData,
     SetClientData,

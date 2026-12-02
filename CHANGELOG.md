@@ -81,6 +81,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   carries `cursor` - the next page, `null` at the end. A `limit` out of range or a `cursor` that is unreadable or
   does not fit the list fails with `ProtocolException`; a cursor of a deleted topic with `TopicNotFoundException`
   (start from the first page again). `rooms.getTopics()` fetches more than 50 topic ids in parts of 50.
+- `JustifyBan` (`userId`, `location`) answers with `BanJustification`: whether the user can enter and write there
+  (`canEnter`, `canWriteMessages`), whether they are immune (`isImmune`), the penalties that concern them
+  (`findings`, each a `BanFinding`) and other `obstacles`. It needs `ManageBans` in the location and is closed to
+  sessions of applications.
 
 ### Changed
 
