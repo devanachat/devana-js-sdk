@@ -75,6 +75,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `ErrorCode.MissingScope`: the application was not given the scope a command needs, named by the subcode (`read`,
   `write`, `private`, `account`, `manage` or `moderate`). `ErrorCode.AccessDenied` comes with the subcodes `NotForApps`
   (the command, or a WebSocket connection, is closed to applications) and `AppsBlocked` (the space blocks applications).
+- `GetTopics` without `topicIds` lists all topics of the room page by page, newest first: `limit` (1-50, 25 by
+  default) and the `cursor` of the previous answer. `Topics` carries `cursor` - the next page, `null` at the end
+  of the list and always for `topicIds`. `limit` or `cursor` together with `topicIds`, a `limit` out of range or an
+  unreadable `cursor` fail with `ProtocolException`; a cursor of a deleted topic with `TopicNotFoundException`
+  (start from the first page again).
 
 ### Changed
 
@@ -85,6 +90,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   a regular member).
 - `SpaceSummaryEvent` has a required `restriction` field. Code that builds it itself has to set it (`null`).
 - `ActivityType` has the new `SpaceInvitation` value, so a `switch` over it may need a new case.
+- `GetTopics.topicIds` is optional, and `Topics` has a required `cursor` field: code that builds `Topics`
+  objects itself has to set it (`null`).
 - The `Private` flag of a space means that joining it requires an entry on its admission list, not only that the space
   is hidden.
 

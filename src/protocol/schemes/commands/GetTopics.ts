@@ -1,4 +1,6 @@
 export interface GetTopics {
     roomId: string;
-    topicIds: string[];
+    topicIds?: string[] | null;
+    limit?: number;
+    cursor?: string;
 }

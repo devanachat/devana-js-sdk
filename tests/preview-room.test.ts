@@ -43,7 +43,7 @@ class FakeClient extends EventTarget {
             case 'GetTopics':
                 return {data: {location: {roomId: data.roomId}, topics: data.topicIds.map((topicId: string) => ({
                     id: topicId, name: '', messageCount: this.all.length, lastMessage: this.all[this.all.length - 1],
-                }))}, error: null};
+                })), cursor: null}, error: null};
             case 'GetMessages': {
                 let messages;
                 if (data.before) {
@@ -249,6 +249,16 @@ describe('room history preview', () => {
 
         expect(topics?.has('thread-1')).toBe(true);
         expect(client.count('GetTopics')).toBe(2);
+    });
+
+    test('topics are fetched by their ids, never as a page of the room', async () => {
+        const {client, tracker} = setup(10);
+        client.emit('RoomJoined', {room: createRoom(ROOM)} as any);
+
+        await tracker.rooms.getTopics(ROOM, ['thread-1']);
+
+        expect(client.sent.filter(entry => entry.type === 'GetTopics').map(entry => entry.data))
+            .toEqual([{roomId: ROOM, topicIds: ['thread-1']}]);
     });
 });
 
