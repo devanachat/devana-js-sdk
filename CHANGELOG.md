@@ -75,11 +75,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `ErrorCode.MissingScope`: the application was not given the scope a command needs, named by the subcode (`read`,
   `write`, `private`, `account`, `manage` or `moderate`). `ErrorCode.AccessDenied` comes with the subcodes `NotForApps`
   (the command, or a WebSocket connection, is closed to applications) and `AppsBlocked` (the space blocks applications).
-- `GetTopics` without `topicIds` lists all topics of the room page by page, newest first: `limit` (1-50, 25 by
-  default) and the `cursor` of the previous answer. `Topics` carries `cursor` - the next page, `null` at the end
-  of the list and always for `topicIds`. `limit` or `cursor` together with `topicIds`, a `limit` out of range or an
-  unreadable `cursor` fail with `ProtocolException`; a cursor of a deleted topic with `TopicNotFoundException`
-  (start from the first page again).
+- `GetTopics` answers page by page: `limit` (1-50) and the `cursor` of the previous answer, sent again with the same
+  `roomId` and `topicIds`. Without `topicIds` it lists all topics of the room, newest first, 25 by default; with
+  them, the given topics in the order asked (a repeated id once, unknown ones left out), 50 by default. `Topics`
+  carries `cursor` - the next page, `null` at the end. A `limit` out of range or a `cursor` that is unreadable or
+  does not fit the list fails with `ProtocolException`; a cursor of a deleted topic with `TopicNotFoundException`
+  (start from the first page again). `rooms.getTopics()` fetches more than 50 topic ids in parts of 50.
 
 ### Changed
 

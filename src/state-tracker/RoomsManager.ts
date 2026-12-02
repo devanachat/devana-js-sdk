@@ -33,6 +33,9 @@ import {
 } from "./StateSnapshot";
 import {applyReactionCounter, applyToggledReaction, getActivePmParticipants, isSameUser} from "./functions";
 
+// The server answers GetTopics with topicIds in pages of at most this many topics
+const TOPICS_PER_REQUEST = 50;
+
 export class RoomsManager {
     public readonly messages: MessagesManager;
     public readonly followedTopics: FollowedTopicsManager;
@@ -160,14 +163,12 @@ export class RoomsManager {
             const idsToFetch = tryToFetchTopicIds.filter(canFetch);
 
             if (idsToFetch.length) {
-                const promise = this.tracker
-                    .client
-                    .send('GetTopics', {roomId, topicIds: idsToFetch})
-                    .then(result => {
+                const promise = this.fetchTopics(roomId, idsToFetch)
+                    .then(fetched => {
                         const topics = this.topics.get(roomId);
 
                         if (topics) {
-                            topics.set(...result.data.topics);
+                            topics.set(...fetched ?? []);
                         } else {
                             // A room not joined yet has nowhere to keep them - let them be fetched again once it is.
                             this.topicsPromises.forget(...idsToFetch.map(topicId => roomId + topicId));
@@ -342,9 +343,9 @@ export class RoomsManager {
             }
 
             const topicIds = Array.from(ids);
-            const promise = this.tracker.client.send('GetTopics', {roomId, topicIds}).then(result => {
-                if (! result.error) {
-                    this.topics.get(roomId)?.set(...result.data.topics);
+            const promise = this.fetchTopics(roomId, topicIds).then(fetched => {
+                if (fetched) {
+                    this.topics.get(roomId)?.set(...fetched);
                 }
             });
 
@@ -352,6 +353,18 @@ export class RoomsManager {
             // Best effort: on a failure the restored topics stay, as after a reconnect.
             promise.catch(() => undefined);
         }
+    }
+
+    private async fetchTopics(roomId: string, topicIds: string[]): Promise<Topic[] | null> {
+        const parts: string[][] = [];
+
+        for (let i = 0; i < topicIds.length; i += TOPICS_PER_REQUEST) {
+            parts.push(topicIds.slice(i, i + TOPICS_PER_REQUEST));
+        }
+
+        const results = await Promise.all(parts.map(part => this.tracker.client.send('GetTopics', {roomId, topicIds: part})));
+
+        return results.some(result => result.error) ? null : ([] as Topic[]).concat(...results.map(result => result.data.topics));
     }
 
     private deleteRoom(...roomIds: string[]): void {

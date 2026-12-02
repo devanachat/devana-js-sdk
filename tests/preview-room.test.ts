@@ -40,10 +40,14 @@ class FakeClient extends EventTarget {
         switch (type) {
             case 'GetComputedPermissions':
                 return {data: {permissions: this.permissions, location: data.location, userId: 'me'}, error: null};
-            case 'GetTopics':
-                return {data: {location: {roomId: data.roomId}, topics: data.topicIds.map((topicId: string) => ({
+            case 'GetTopics': {
+                const offset = data.cursor ? Number(data.cursor) : 0;
+                const page = data.topicIds.slice(offset, offset + 50);
+                const next = offset + page.length < data.topicIds.length ? String(offset + page.length) : null;
+                return {data: {location: {roomId: data.roomId}, topics: page.map((topicId: string) => ({
                     id: topicId, name: '', messageCount: this.all.length, lastMessage: this.all[this.all.length - 1],
-                })), cursor: null}, error: null};
+                })), cursor: next}, error: null};
+            }
             case 'GetMessages': {
                 let messages;
                 if (data.before) {
@@ -249,6 +253,17 @@ describe('room history preview', () => {
 
         expect(topics?.has('thread-1')).toBe(true);
         expect(client.count('GetTopics')).toBe(2);
+    });
+
+    test('more topics than fit in one page of the server are all fetched', async () => {
+        const {client, tracker} = setup(10);
+        client.emit('RoomJoined', {room: createRoom(ROOM)} as any);
+        const ids = Array.from({length: 120}, (_, i) => `thread-${i}`);
+
+        const topics = await tracker.rooms.getTopics(ROOM, ids);
+
+        expect(ids.every(topicId => topics?.has(topicId))).toBe(true);
+        expect(client.sent.filter(entry => entry.type === 'GetTopics').map(entry => entry.data.topicIds.length)).toEqual([50, 50, 20]);
     });
 
     test('topics are fetched by their ids, never as a page of the room', async () => {
