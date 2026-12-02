@@ -160,7 +160,7 @@ import {FoundGif, FoundGifs} from "./schemes/events/FoundGifs";
 import {GetRelationships} from "./schemes/commands/GetRelationships";
 import {GetUserInfo} from "./schemes/commands/GetUserInfo";
 import {UserInfo} from "./schemes/events/UserInfo";
-import {UserInformation} from "./schemes/UserInformation";
+import {LinkedAccount, LinkedAccountConfidence, LinkedAccountReason, LinkedAccounts, UserInformation} from "./schemes/UserInformation";
 import {SetSessionData, SessionPush} from "./schemes/commands/SetSessionData";
 import {SessionData, SessionPlatform} from "./schemes/SessionData";
 import {GetSessionData} from "./schemes/commands/GetSessionData";
@@ -296,6 +296,10 @@ export type {
     UserRelationshipType,
     CreateTopicInitialMessage,
     UserInformation,
+    LinkedAccounts,
+    LinkedAccount,
+    LinkedAccountConfidence,
+    LinkedAccountReason,
     SessionPush,
     SessionData,
     SessionPlatform,

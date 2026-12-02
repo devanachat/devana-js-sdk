@@ -29,7 +29,7 @@ export type EntitlementsMap = Record<string, EntitlementValue>;
  * how much a subject may take, these say how much of it is already gone.
  */
 export interface EntitlementsExtras {
-    storageUsedBytes?: number;
+    storageUsedBytes?: number | null;
 }
 
 /**

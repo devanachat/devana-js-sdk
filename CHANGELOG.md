@@ -90,6 +90,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   a regular member).
 - `SpaceSummaryEvent` has a required `restriction` field. Code that builds it itself has to set it (`null`).
 - `ActivityType` has the new `SpaceInvitation` value, so a `switch` over it may need a new case.
+- `UserInformation` (the answer to `GetUserInfo`) carries `linkedAccounts` (`LinkedAccounts` or `null`) under the name
+  the server has always sent, instead of `knownAliases`, which never came: the accounts linked to the user, each with
+  its `confidence`, `reason`, `lastSeenTogether` and `carriesBans`, and how many were left out. Only global moderators
+  get them; everybody else, sessions of applications included, gets `null`. `UserInfo` has `extras` (`null` unless a
+  server module adds something), `Session.ict` and `EntitlementsExtras.storageUsedBytes` may be `null`, as the server
+  sends them.
 - `GetTopics.topicIds` is optional, and `Topics` has a required `cursor` field: code that builds `Topics`
   objects itself has to set it (`null`).
 - The `Private` flag of a space means that joining it requires an entry on its admission list, not only that the space
