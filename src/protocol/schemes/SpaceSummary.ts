@@ -4,5 +4,5 @@ export interface SpaceSummary {
     description: string;
     icon?: string;
     banner?: string;
-    memberCount: number;
+    memberCount: number | null;
 }

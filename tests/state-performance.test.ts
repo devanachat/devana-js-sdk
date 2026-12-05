@@ -293,7 +293,7 @@ describe('rooms list', () => {
 
     test('an updated user replaces the room members and recipients instead of mutating them', async () => {
         const { client, tracker } = createTracker();
-        const spaceMember = { user: createUser('u1'), roles: [], customNick: null, customAvatar: null };
+        const spaceMember = { user: createUser('u1'), roles: [], customNick: null, customAvatar: null, flags: 0 };
         client.respondTo('GetRoomMembers', (data: any) => ({
             id: data.id,
             members: [{ user: null, spaceMember, roles: [], customNick: null, customColor: null, customAvatar: null, extras: '' }],

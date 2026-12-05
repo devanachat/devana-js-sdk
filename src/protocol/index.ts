@@ -11,8 +11,8 @@ import {Room, RoomType} from "./schemes/Room";
 import {PmParticipant, PmParticipantFlag} from "./schemes/PmParticipant";
 import {RoomMember} from "./schemes/RoomMember";
 import {RoomSummary, RoomSummaryExtras} from "./schemes/RoomSummary";
-import {Space, SpaceDiscoverable, SpaceIntent} from "./schemes/Space";
-import {SpaceMember} from "./schemes/SpaceMember";
+import {Space, SpaceDiscoverable, SpaceFlag, SpaceIntent} from "./schemes/Space";
+import {SpaceMember, SpaceMemberFlag} from "./schemes/SpaceMember";
 import {Topic} from "./schemes/Topic";
 import {User, UserStatus} from "./schemes/User";
 import {UserState} from "./schemes/UserState";
@@ -130,7 +130,7 @@ import {RoomHistory, RoomHistoryMode} from "./schemes/RoomHistory";
 import {RoomCall} from "./schemes/RoomCall";
 import {GetRoomSummary} from "./schemes/commands/GetRoomSummary";
 import {GetSpaceSummary} from "./schemes/commands/GetSpaceSummary";
-import {SpaceSummary as SpaceSummaryEvent} from "./schemes/events/SpaceSummary";
+import {SpaceSummary as SpaceSummaryEvent, SpaceSummaryRestriction} from "./schemes/events/SpaceSummary";
 import {RoomSummary as RoomSummaryEvent} from "./schemes/events/RoomSummary";
 import {UpdateSpaceMember} from "./schemes/commands/UpdateSpaceMember";
 import {NewRelationship} from "./schemes/events/NewRelationship";
@@ -234,6 +234,27 @@ import {GetSavedItems} from "./schemes/commands/GetSavedItems";
 import {SavedItems} from "./schemes/events/SavedItems";
 import {ItemSaved} from "./schemes/events/ItemSaved";
 import {ItemUnsaved} from "./schemes/events/ItemUnsaved";
+import {SpaceAdmission} from "./schemes/SpaceAdmission";
+import {GetSpaceAdmissions} from "./schemes/commands/GetSpaceAdmissions";
+import {SetSpaceLimitedMember} from "./schemes/commands/SetSpaceLimitedMember";
+import {SpaceLimitedMember} from "./schemes/SpaceLimitedMember";
+import {GetSpaceLimitedMembers} from "./schemes/commands/GetSpaceLimitedMembers";
+import {SpaceLimitedMembers} from "./schemes/events/SpaceLimitedMembers";
+import {CreateSpaceAdmissions} from "./schemes/commands/CreateSpaceAdmissions";
+import {DeleteSpaceAdmission} from "./schemes/commands/DeleteSpaceAdmission";
+import {SendSpaceAdmissionCode} from "./schemes/commands/SendSpaceAdmissionCode";
+import {SpaceAdmissions} from "./schemes/events/SpaceAdmissions";
+import {SpaceAdmissionsCreated} from "./schemes/events/SpaceAdmissionsCreated";
+import {Organization, OrganizationSpace} from "./schemes/Organization";
+import {OrganizationUser} from "./schemes/OrganizationUser";
+import {Organizations} from "./schemes/events/Organizations";
+import {OrganizationUsers} from "./schemes/events/OrganizationUsers";
+import {CreateOrganization} from "./schemes/commands/CreateOrganization";
+import {SetSpaceOrganization} from "./schemes/commands/SetSpaceOrganization";
+import {GetOrganizations} from "./schemes/commands/GetOrganizations";
+import {GetOrganizationUsers} from "./schemes/commands/GetOrganizationUsers";
+import {UpdateOrganizationUser} from "./schemes/commands/UpdateOrganizationUser";
+import {DeleteOrganizationUser} from "./schemes/commands/DeleteOrganizationUser";
 
 export type {
     // objects
@@ -319,6 +340,11 @@ export type {
     ActivityType,
     SavedItem,
     SavedItemType,
+    SpaceAdmission,
+    SpaceLimitedMember,
+    Organization,
+    OrganizationSpace,
+    OrganizationUser,
     // events
     Bye,
     Error,
@@ -378,6 +404,7 @@ export type {
     Bans,
     ClientData,
     SpaceSummaryEvent,
+    SpaceSummaryRestriction,
     RoomSummaryEvent,
     NewRelationship,
     RelationshipDeleted,
@@ -414,6 +441,11 @@ export type {
     SavedItems,
     ItemSaved,
     ItemUnsaved,
+    SpaceAdmissions,
+    SpaceLimitedMembers,
+    SpaceAdmissionsCreated,
+    Organizations,
+    OrganizationUsers,
     // commands
     AssignRole,
     GetMessages,
@@ -510,6 +542,18 @@ export type {
     SaveItem,
     UnsaveItem,
     GetSavedItems,
+    GetSpaceAdmissions,
+    GetSpaceLimitedMembers,
+    SetSpaceLimitedMember,
+    CreateSpaceAdmissions,
+    DeleteSpaceAdmission,
+    SendSpaceAdmissionCode,
+    CreateOrganization,
+    SetSpaceOrganization,
+    GetOrganizations,
+    GetOrganizationUsers,
+    UpdateOrganizationUser,
+    DeleteOrganizationUser,
 };
 
 export {
@@ -521,6 +565,8 @@ export {
     HistoryRotation,
     PmParticipantFlag,
     RoleFlag,
+    SpaceMemberFlag,
+    SpaceFlag,
     SearchRange,
     SpaceFeature,
     SpaceIntent,

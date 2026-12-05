@@ -71,6 +71,16 @@ const createManager = (server: Partial<Server> = {}) => {
 const fetches = (client: FakeClient) => client.sent.filter(([type]) => type === 'GetActivities').map(([, data]) => data);
 
 describe('activities', () => {
+    test('a space invitation is kept with its space and inviter', async () => {
+        const invitation = activity({ type: 'SpaceInvitation', location: { spaceId: 's1' }, messageId: null, actorIds: ['u2'] });
+        const { manager } = createManager({ activities: [invitation] });
+
+        const activities = await manager.get();
+
+        expect(activities.get(invitation.id)?.location?.spaceId).toBe('s1');
+        expect(activities.get(invitation.id)?.actorIds).toEqual(['u2']);
+    });
+
     test('the list is fetched once, without messages, and keeps the seen time', async () => {
         const seen = activity();
         const { client, manager } = createManager({ activities: [seen], seenAt: seen.createdAt });

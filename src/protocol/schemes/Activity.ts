@@ -1,6 +1,6 @@
 import {ChatLocation} from "./ChatLocation";
 
-export type ActivityType = 'Mention' | 'Reply' | 'Reaction' | 'Thread' | 'MissedCall' | 'Custom';
+export type ActivityType = 'Mention' | 'Reply' | 'Reaction' | 'Thread' | 'MissedCall' | 'Custom' | 'SpaceInvitation';
 
 export interface Activity {
     id: string;

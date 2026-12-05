@@ -22,4 +22,5 @@ export interface User {
     status: UserStatus;
     /** @deprecated Use {@link status}. Kept for clients older than the numeric status. */
     online: boolean;
+    organizationId: string | null;
 }

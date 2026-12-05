@@ -5,4 +5,9 @@ export interface SpaceMember {
     roles: string[];
     customNick: string | null;
     customAvatar: string|null;
+    flags: number;
+}
+
+export enum SpaceMemberFlag {
+    Limited = 1 << 0,
 }

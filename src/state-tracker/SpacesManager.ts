@@ -16,6 +16,8 @@ import {
     SpaceJoined,
     SpaceLeft,
     SpaceMember,
+    SpaceMemberFlag,
+    SpaceFlag,
     SpaceMemberJoined,
     SpaceMemberLeft,
     SpaceMembers,
@@ -238,7 +240,14 @@ export class SpacesManager {
     }
 
     private handleSpaceUpdated(ev: SpaceUpdated): void {
+        const oldFlags = this.list.get(ev.space.id)?.flags ?? ev.space.flags;
         this.list.set(ev.space);
+
+        // Members are limited in private spaces only, so with this flag the rooms and members the server hands out change
+        if ((oldFlags ^ ev.space.flags) & SpaceFlag.Private) {
+            this.refetchLoaded(this.roomsPromises, ev.space.id, () => this.getRooms(ev.space.id));
+            this.refetchLoaded(this.membersPromises, ev.space.id, () => this.getMembers(ev.space.id));
+        }
     }
 
     private handleSpaceDeleted(ev: SpaceDeleted | SpaceLeft): void {
@@ -325,11 +334,31 @@ export class SpacesManager {
     }
 
     private handleSpaceMemberUpdated(ev: SpaceMemberUpdated): void {
-        if (this.members.has(ev.spaceId)) {
-            const members = this.members.get(ev.spaceId);
-            const member = members.get(ev.userId);
+        const members = this.members.get(ev.spaceId);
+        const member = members?.get(ev.userId);
+
+        // A limited member holds only a part of the members, so the update may be about somebody it never got
+        if (member) {
             members.set({...ev.member, user: member.user});
         }
+
+        const concernsLimited = ((member?.flags ?? 0) | (ev.member.flags ?? 0)) & SpaceMemberFlag.Limited;
+
+        // The rooms and members the server hands to this user follow the rooms it is limited to, and this event
+        // is the only notice of their change
+        if (concernsLimited && ev.userId === this.tracker.me?.id) {
+            this.refetchLoaded(this.roomsPromises, ev.spaceId, () => this.getRooms(ev.spaceId));
+            this.refetchLoaded(this.membersPromises, ev.spaceId, () => this.getMembers(ev.spaceId));
+        }
+    }
+
+    private refetchLoaded(promises: PromiseRegistry, spaceId: string, fetch: () => Promise<unknown>): void {
+        if (promises.notExist(spaceId)) {
+            return;
+        }
+
+        promises.forget(spaceId);
+        fetch().catch(() => promises.forget(spaceId));
     }
 
     private handleRoleUpdated(ev: RoleUpdated): void {

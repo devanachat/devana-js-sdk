@@ -43,6 +43,7 @@ export const NO_LIMIT = -1;
 export enum SpaceFeature {
     MembersLimit = 'space.members.limit',
     MembersGuests = 'space.members.guests',
+    MembersOrganizationUsers = 'space.members.organization_users',
     RoomsLimit = 'space.rooms.limit',
     RoomsPrivateLimit = 'space.rooms.private_limit',
     RoomsArchive = 'space.rooms.archive',

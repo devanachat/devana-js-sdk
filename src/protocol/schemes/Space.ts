@@ -8,6 +8,14 @@ export enum SpaceIntent {
     Team = 'Team',
 }
 
+export enum SpaceFlag {
+    Private = 1 << 0,
+    Insight = 1 << 1,
+    EmoticonsUsableOutside = 1 << 2,
+    GuestsBlocked = 1 << 3,
+    VpnBlocked = 1 << 4,
+}
+
 export interface Space {
     id: string;
     name: string;
@@ -20,4 +28,5 @@ export interface Space {
     discoverable: SpaceDiscoverable;
     flags: number;
     guestRole: string | null;
+    organizationId: string | null;
 }

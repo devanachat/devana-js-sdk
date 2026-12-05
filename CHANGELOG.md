@@ -4,6 +4,87 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project follows
 [semver](https://semver.org) (`0.x` minor releases may break the API).
 
+## [Unreleased]
+
+### Added
+
+- `SpaceInvitation` activities: you were invited by nick to a private space. `location.spaceId` is the space (its
+  `roomId`, `topicId` and `messageId` are null), `actorIds[0]` the inviter (in `activities.getUsers()`); read the space
+  with `GetSpaceSummary`. It is deleted (`ActivityDeleted`) once the invitation is revoked or used, or the space is
+  deleted.
+- Space admissions: the list of who may join a private space. `GetSpaceAdmissions` (`spaceId`) answers with
+  `SpaceAdmissions` - the `spaceId` and the `SpaceAdmission` entries of the space (`id`, `spaceId`): one for an account
+  holds the `user`, one for an e-mail address the `email`, and one for every account with an address in a domain or
+  its subdomains the `domain`; each with `createdBy`, `createdAt` and `expiresAt` (`null` when it does not expire).
+  `CreateSpaceAdmissions` takes the `spaceId` and any of `nicks`, `emails` (with `notify` to let them know) and
+  `domains`, and answers with `SpaceAdmissionsCreated` - the `spaceId`, the created `admissions`, and the
+  `unknownNicks`, `invalidEmails`, `invalidDomains` and `publicDomains` (domains of public mailboxes, which are
+  refused) left out. `DeleteSpaceAdmission` (`spaceId`, `id`) removes one entry and answers with `Ok`.
+- Limited members of a space: `SpaceMember` carries `flags` (`SpaceMemberFlag.Limited`), and such a member reaches
+  only the rooms listed for it and is told only of the members of these rooms: `spaces.getMembers()` holds a part
+  of the members for it. When a `SpaceMemberUpdated` of the signed-in user concerns a limited member (before or after
+  the change), the tracker fetches the loaded rooms and members of the space again. `CreateSpaceAdmissions` takes
+  `roomIds` to let the nicks and addresses in as limited members of these rooms, and `SpaceAdmission` carries them as
+  `roomIds` (`null` for a regular entry). `GetSpaceLimitedMembers` (`spaceId`, optional `userId`) answers with
+  `SpaceLimitedMembers` - the `spaceId` and, in `members`, a `SpaceLimitedMember` (`userId`, `roomIds`) for every
+  limited member of the space, or with `userId` only for that member (an empty list for a regular one) - and
+  `SetSpaceLimitedMember` (`spaceId`, `userId`, `roomIds`) changes the rooms of a member (`null` makes it regular
+  again) and answers with `Ok`. Members are limited in a private space only (`SpaceFlagsException` elsewhere), and
+  never one who could give themself `ManageSpace` - an owner or a member with `ManageSpace`, `ManageRoles`,
+  `ManagePermissions` or `ManageMemberRoles` in the space (`AccessDeniedException`). A space that drops the `Private`
+  flag keeps the lists, but nobody is limited there until the flag returns; on a `SpaceUpdated` that flips the flag
+  the tracker fetches the loaded rooms and members of the space again. `SpaceFlag` (`Private`, `Insight`,
+  `EmoticonsUsableOutside`, `GuestsBlocked`, `VpnBlocked`) names the bits of `Space.flags`; it is part of `ChatTypes`
+  only, and unlike `SpaceMemberFlag` the package root does not export it.
+- Joining a private space through a domain entry takes a code: an account whose confirmed address is in a domain of
+  the space sends `SendSpaceAdmissionCode` (`spaceId` only) to have a link with it mailed to that address (`Ok`
+  does not tell whether it was), and `JoinSpace` takes it as `code`, just as the code in the link of an invitation
+  mail. A join refused with a code carries the `Code` subcode, also when the address of the account changed since
+  the mail.
+- `SpaceSummaryEvent`, the answer to `GetSpaceSummary`, carries `restriction` (`SpaceSummaryRestriction`): `Invitation`
+  or `Domain` when a private space would not let you in as you are - its `summary` then has `memberCount: null` - and
+  `null` otherwise.
+- `ErrorCode.SpaceJoinRestricted` comes with more subcodes: `Invitation` (the space is private and you have no valid
+  entry on its admission list) and `Domain` (the same, but the confirmed address of your account is in a domain of
+  the space, so confirming it with `SendSpaceAdmissionCode` lets you in). Only such an account is ever told `Domain`.
+- Organizations group spaces: `Space.organizationId` names the organization of a space (`null` for none).
+  `CreateOrganization` (`spaceId`, `name`) creates one with that space and answers with `Organization` (`id`, `name`,
+  and its `spaces` as `OrganizationSpace` - `id`, `name`); `SetSpaceOrganization` (`spaceId`, `organizationId` or
+  `null` to detach) answers with `SpaceUpdated`; `GetOrganizations` answers with `Organizations` - in `organizations`
+  those in which you own a space.
+- Organization users: `User.organizationId` names the organization that owns an account (`null` for an ordinary
+  one). `CreateSpaceAdmissions` takes `organizationUser` to let in through e-mail and domain entries only users
+  of the organization of the space, and `SpaceAdmission` carries it as `organizationUser`, with the
+  `registrationToken` of the registration link of such an entry (`null` elsewhere). A space that leaves its
+  organization loses these entries.
+  `GetOrganizationUsers` (`organizationId`) answers with `OrganizationUsers` - the `organizationId` and, in `users`, an
+  `OrganizationUser` (`user`, `email`, `disabled`, `spaceIds` of the organization it is in) for each user;
+  `UpdateOrganizationUser` (`organizationId`, `userId`, `disabled`) and `DeleteOrganizationUser` (`organizationId`,
+  `userId`) disable, enable and delete one and answer with `Ok`. Entries with `organizationUser`
+  take a plan with `SpaceFeature.MembersOrganizationUsers`.
+- `SpaceSummaryRestriction` and the subcodes of `ErrorCode.SpaceJoinRestricted` have `OrganizationUser`: only a
+  user of the organization of the space would be let in. Deleting the last space of an organization deletes its
+  users in the background.
+- `SetSpaceOrganization` refuses to detach or move away the last space of an organization (`LastSpace`) unless
+  `deleteOrganization` is `true`; then the emptied organization is deleted, as when its last space is deleted.
+
+### Changed
+
+- `Space` and `User` have a required `organizationId` field. Code that builds them itself has to set it (`null`).
+- `memberCount` of a space summary is `number | null`: `null` in the summary of a private space that would not let
+  you in, a number everywhere else.
+- `SpaceMember` has a required `flags` field. Code that builds `SpaceMember` objects itself has to set it (`0` for
+  a regular member).
+- `SpaceSummaryEvent` has a required `restriction` field. Code that builds it itself has to set it (`null`).
+- `ActivityType` has the new `SpaceInvitation` value, so a `switch` over it may need a new case.
+- The `Private` flag of a space means that joining it requires an entry on its admission list, not only that the space
+  is hidden.
+
+### Fixed
+
+- `SpaceMemberUpdated` of a member the loaded `spaces.getMembers()` collection does not hold is ignored instead of
+  throwing in the tracker.
+
 ## [0.16.0]
 
 ### Added
