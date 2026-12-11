@@ -17,6 +17,10 @@ Both `npm test` and `npm run build` must pass before a change is done.
   under the matching Keep a Changelog heading (`Added`, `Changed`, `Fixed`, ...). Create the section if it is missing.
 - Describe the behaviour a consumer of the SDK sees, not the implementation. Link the upstream issue when a fix works
   around a bug in a third-party tool.
+- Keep an entry to a line or two: name what was added, changed, fixed or removed (commands, types, fields, tracker
+  behaviour) and what breaks code built on the previous version. Rules the server enforces - permissions, scopes,
+  who may send a command, limits, error conditions, what a value means - belong in the protocol documentation
+  (developers.devana.pl), not in the changelog.
 - A released version has a plain header: `## [0.8.1]`, never `## [0.8.1] - Unreleased`.
 
 ## Versions and releases
