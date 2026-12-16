@@ -204,3 +204,45 @@ describe('users of private conversations', () => {
         expect(['me', 'u1', 'u2', 'u7', 'u8', 'u9'].every(id => users.has(id))).toBe(true);
     });
 });
+
+describe('archived rooms', () => {
+    const createSpaceRoom = (archivedAt: string | null = null): any => ({
+        ...createPm('R', ids(1)), type: 'Text', spaceId: 's1', participants: null, recipients: null, archivedAt,
+    });
+
+    test('an archived room leaves the joined rooms and comes back once restored', async () => {
+        const { client, tracker } = createTracker();
+        emitSession(client, [createSpaceRoom()]);
+
+        client.emit('RoomUpdated', { room: createSpaceRoom('2026-12-16T10:00:00+00:00') });
+        expect((await tracker.rooms.get()).has('R')).toBe(false);
+
+        client.emit('RoomUpdated', { room: createSpaceRoom() });
+        expect((await tracker.rooms.get()).has('R')).toBe(false);
+
+        client.emit('RoomJoined', { room: createSpaceRoom() });
+        expect((await tracker.rooms.get()).get('R').archivedAt).toBeNull();
+    });
+});
+
+describe('joining a previewed room', () => {
+    test('members fetched during the preview are fetched again, so the user is found among them', async () => {
+        const { client, tracker } = createTracker();
+        let members = [createUser('u1')];
+        client.send = async () => ({
+            data: { id: 'R', members: members.map(user => ({ user, spaceMember: null, roles: [] })) },
+            error: null,
+        });
+        emitSession(client, []);
+
+        expect(await memberIds(tracker, 'R')).toEqual(['u1']);
+
+        members = [createUser('u1'), createUser('me')];
+        client.emit('RoomJoined', {
+            room: { ...createPm('R', ids(1)), type: 'Text', spaceId: 's1', participants: null, recipients: null, archivedAt: null },
+        });
+
+        expect((await tracker.rooms.getMe('R'))?.user.id).toBe('me');
+        expect(await memberIds(tracker, 'R')).toEqual(['u1', 'me']);
+    });
+});

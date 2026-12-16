@@ -4,6 +4,24 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project follows
 [semver](https://semver.org) (`0.x` minor releases may break the API).
 
+## [Unreleased]
+
+### Added
+
+- Room archive: `Room.archivedAt`, `RoomSummary.archivedAt`, `UpdateRoom.archived` and
+  `ErrorCode.RoomArchived`.
+- The tracker drops a room from the joined rooms once it is archived, as a new session would not have it.
+
+### Changed
+
+- New required field `Room.archivedAt`. Code that builds rooms itself has to set it.
+
+### Fixed
+
+- Joining a room whose members were fetched before, e.g. during its preview, left the user out of them, so the
+  permissions in that room could not be calculated until a reconnect. The members are now fetched again on joining,
+  and permission results are recalculated.
+
 ## [0.17.0]
 
 ### Added

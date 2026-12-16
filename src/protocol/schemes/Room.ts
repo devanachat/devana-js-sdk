@@ -21,4 +21,5 @@ export interface Room {
     stream: RoomStream | null;
     history: RoomHistory | null;
     call: RoomCall;
+    archivedAt: string | null;
 }

@@ -23,6 +23,7 @@ export enum ErrorCode {
     MessageNotFound = 'MessageNotFoundException',
     MissingScope = 'MissingScopeException',
     ReactionExistsAlready = 'ReactionExistsAlreadyException',
+    RoomArchived = 'RoomArchivedException',
     RoomIgnored = 'RoomIgnoredException',
     RoomNotFound = 'RoomNotFoundException',
     SavedItemsLimitReached = 'SavedItemsLimitReachedException',

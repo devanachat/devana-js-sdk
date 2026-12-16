@@ -14,4 +14,5 @@ export interface RoomSummary {
     type: RoomType;
     extras?: RoomSummaryExtras;
     defaultTopicId?: string | null;
+    archivedAt?: string | null;
 }

@@ -457,11 +457,20 @@ export class RoomsManager {
     }
 
     private handleRoomJoined(ev: RoomJoined): void {
+        // Members fetched while previewing the room lack the user, who gets RoomJoined instead of RoomMembersJoined
+        if (ev.room.type !== 'Pm' && this.members.has(ev.room.id)) {
+            this.membersPromises.forget(ev.room.id);
+            this.getMembers(ev.room.id).catch(() => undefined);
+        }
+
         this.addJoinedRooms(ev.room);
     }
 
     private handleRoomUpdated(ev: RoomUpdated): void {
-        if (this.list.has(ev.room.id)) {
+        // An archived room is not part of a session, the server sends RoomJoined once it is restored
+        if (ev.room.archivedAt) {
+            this.deleteRoom(ev.room.id);
+        } else if (this.list.has(ev.room.id)) {
             this.list.set(ev.room);
             this.setPmMembers(ev.room);
         }

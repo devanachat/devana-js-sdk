@@ -10,4 +10,5 @@ export interface UpdateRoom {
     stream?: RoomStream | null;
     history?: RoomHistory;
     call?: RoomCall;
+    archived?: boolean;
 }

@@ -191,6 +191,7 @@ export class SpacesManager {
                 ...rooms.get(ev.room.id),
                 name: ev.room.name,
                 description: ev.room.description,
+                archivedAt: ev.room.archivedAt,
             } as RoomSummary);
         }
     }

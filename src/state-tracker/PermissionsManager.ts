@@ -52,6 +52,9 @@ export class PermissionsManager extends EventTarget<PermissionsManagerEventMap> 
         this.tracker.client.on('SpaceLeft', ev => this.handleSpaceDeleted(ev));
         this.tracker.client.on('RoomDeleted', ev => this.handleRoomDeleted(ev));
         this.tracker.client.on('RoomLeft', ev => this.handleRoomDeleted(ev));
+        // Archiving takes writing away in a room, joining and restoring give it back
+        this.tracker.client.on('RoomUpdated', () => this.emit('change'));
+        this.tracker.client.on('RoomJoined', () => this.emit('change'));
         this.tracker.client.on('TopicDeleted', ev => this.handleTopicDeleted(ev));
         this.tracker.client.on('RoleDeleted', ev => this.handleRoleDeleted(ev));
         this.tracker.client.on('SpaceMemberUpdated', ev => this.handleSpaceMemberUpdated(ev));
