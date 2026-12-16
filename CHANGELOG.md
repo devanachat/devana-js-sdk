@@ -11,6 +11,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Room archive: `Room.archivedAt`, `RoomSummary.archivedAt`, `UpdateRoom.archived` and
   `ErrorCode.RoomArchived`.
 - The tracker drops a room from the joined rooms once it is archived, as a new session would not have it.
+- Audit log: `GetAuditLog` and its `AuditLog` answer (with the `users` the entries name), the `AuditLogEntry` type, the
+  `AuditAction` enum and the `ViewAuditLog` permission.
 
 ### Changed
 

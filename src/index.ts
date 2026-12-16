@@ -10,6 +10,7 @@ import {FilesClient, File} from "./FilesClient";
 import { Permissions, PermissionDefinition, Layer } from "./Permissions";
 import * as ChatTypes from './protocol';
 import {
+    AuditAction,
     CallMemberFlag,
     ErrorCode,
     HistoryRotation,
@@ -48,6 +49,7 @@ export {
     extractUserFromMember,
     isGroupPm,
     getPmPeers,
+    AuditAction,
     CallMemberFlag,
     ErrorCode,
     MessageEmbedFlag,

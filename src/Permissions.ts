@@ -25,6 +25,7 @@ export class Permissions {
         CreateSpaces: {value: 1 << 1, maxLayer: Layer.Global},
         ManageSpace: {value: 1 << 2, maxLayer: Layer.Space},
         ManageRoles: {value: 1 << 3, maxLayer: Layer.Space},
+        ViewAuditLog: {value: 1 << 4, maxLayer: Layer.Space},
         CreateTopics: {value: 1 << 5, maxLayer: Layer.Room},
         ManageTopic: {value: 1 << 6, maxLayer: Layer.Topic},
         ManageMemberProfiles: {value: 1 << 7, maxLayer: Layer.Space},

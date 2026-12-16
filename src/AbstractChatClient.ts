@@ -152,6 +152,8 @@ import {
     GetEntitlements,
     Entitlements,
     EntitlementUsage,
+    GetAuditLog,
+    AuditLog,
     CreateAccessTicket,
     AccessTicket,
     JoinCall,
@@ -309,6 +311,7 @@ export type CommandResponse<CommandType extends keyof CommandsMap> = CommandsMap
     UserInfo: UserInfo,
     Entitlements: Entitlements,
     EntitlementUsage: EntitlementUsage,
+    AuditLog: AuditLog,
     AccessTicket: AccessTicket,
     // Space events
     DiscoverableSpaces: DiscoverableSpaces,
@@ -423,6 +426,7 @@ export type CommandsMap = {
     GetUserData: CommandDefinition<GetUserData, EventsMap['UserData']>,
     SetUserData: CommandDefinition<SetUserData, EventsMap['Ok']>,
     GetEntitlements: CommandDefinition<GetEntitlements, EventsMap['Entitlements']>,
+    GetAuditLog: CommandDefinition<GetAuditLog, EventsMap['AuditLog']>,
     CreateAccessTicket: CommandDefinition<CreateAccessTicket, EventsMap['AccessTicket']>,
      // Space commands
     GetDiscoverableSpaces: CommandDefinition<GetDiscoverableSpaces, EventsMap['DiscoverableSpaces']>,

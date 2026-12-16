@@ -259,6 +259,9 @@ import {GetOrganizations} from "./schemes/commands/GetOrganizations";
 import {GetOrganizationUsers} from "./schemes/commands/GetOrganizationUsers";
 import {UpdateOrganizationUser} from "./schemes/commands/UpdateOrganizationUser";
 import {DeleteOrganizationUser} from "./schemes/commands/DeleteOrganizationUser";
+import {AuditAction, AuditLogChange, AuditLogEntry} from "./schemes/AuditLogEntry";
+import {GetAuditLog} from "./schemes/commands/GetAuditLog";
+import {AuditLog} from "./schemes/events/AuditLog";
 
 export type {
     // objects
@@ -570,9 +573,14 @@ export type {
     GetOrganizationUsers,
     UpdateOrganizationUser,
     DeleteOrganizationUser,
+    AuditLogChange,
+    AuditLogEntry,
+    GetAuditLog,
+    AuditLog,
 };
 
 export {
+    AuditAction,
     CallMemberFlag,
     ErrorCode,
     MessageEmbedFlag,
