@@ -25,6 +25,7 @@ export enum AuditAction {
     BanLifted = 'BanLifted',
     UserKicked = 'UserKicked',
     MessageRedacted = 'MessageRedacted',
+    AuthorMessagesRedacted = 'AuthorMessagesRedacted',
     CallMemberMuted = 'CallMemberMuted',
     CallMemberKicked = 'CallMemberKicked',
     MembersAddedToRoom = 'MembersAddedToRoom',

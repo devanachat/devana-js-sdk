@@ -113,6 +113,7 @@ import {
     Ping,
     RedactMessages,
     MessagesRedacted,
+    MessageRedaction,
     UpdateMessage,
     MessageUpdated,
     SearchGifs,
@@ -362,6 +363,7 @@ export type CommandResponse<CommandType extends keyof CommandsMap> = CommandsMap
     Topics: Topics,
     TopicUpdated: TopicUpdated,
     MessagesRedacted: MessagesRedacted,
+    MessageRedaction: MessageRedaction,
     MessageUpdated: MessageUpdated,
     FoundGifs: FoundGifs,
     GifCategories: GifCategories,
@@ -483,7 +485,7 @@ export type CommandsMap = {
     SearchMessages: CommandDefinition<SearchMessages, EventsMap['FoundMessages']>,
     GetTopics: CommandDefinition<GetTopics, EventsMap['Topics']>,
     UpdateTopic: CommandDefinition<UpdateTopic, EventsMap['TopicUpdated']>,
-    RedactMessages: CommandDefinition<RedactMessages, EventsMap['MessagesRedacted']>,
+    RedactMessages: CommandDefinition<RedactMessages, EventsMap['Ok'] | EventsMap['MessageRedaction']>,
     /** Resolves with `Ok` when the edit changes nothing. */
     UpdateMessage: CommandDefinition<UpdateMessage, EventsMap['MessageUpdated'] | EventsMap['Ok']>,
     /** Available when the server runs GIF search; featured GIFs without a query. */

@@ -150,6 +150,7 @@ import {Pong} from "./schemes/events/Pong";
 import {ReportAbuse} from "./schemes/commands/ReportAbuse";
 import {RedactMessages} from "./schemes/commands/RedactMessages";
 import {MessagesRedacted} from "./schemes/events/MessagesRedacted";
+import {MessageRedaction} from "./schemes/events/MessageRedaction";
 import {UpdateMessage} from "./schemes/commands/UpdateMessage";
 import {Interact} from "./schemes/commands/Interact";
 import {NewInteraction} from "./schemes/events/NewInteraction";
@@ -430,6 +431,7 @@ export type {
     RoomSummaryUpdated,
     Pong,
     MessagesRedacted,
+    MessageRedaction,
     MessageUpdated,
     FoundGif,
     FoundGifs,
