@@ -4,6 +4,13 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project follows
 [semver](https://semver.org) (`0.x` minor releases may break the API).
 
+## [Unreleased]
+
+### Changed
+
+- `RedactMessages` always answers with `MessageRedaction`: deleting one message by `messageId` gives `count` 1
+  instead of `Ok`.
+
 ## [0.18.0]
 
 ### Added
