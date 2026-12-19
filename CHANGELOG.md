@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- `CreateSpace.plan`: the code of the plan chosen for the new space.
+
 ### Changed
 
 - `RedactMessages` always answers with `MessageRedaction`: deleting one message by `messageId` gives `count` 1
