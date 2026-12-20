@@ -4,4 +4,5 @@ export interface CreateSpace {
     name: string;
     flags?: number;
     intent?: SpaceIntent;
+    plan?: string;
 }
