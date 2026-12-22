@@ -9,6 +9,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Added
 
 - `CreateSpace.plan`: the code of the plan chosen for the new space.
+- `SpaceSummary.languages`: the codes of the languages a discoverable space is listed under. An empty array means every
+  language.
 
 ### Changed
 

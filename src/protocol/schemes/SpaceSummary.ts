@@ -5,4 +5,5 @@ export interface SpaceSummary {
     icon?: string;
     banner?: string;
     memberCount: number | null;
+    languages: string[];
 }
