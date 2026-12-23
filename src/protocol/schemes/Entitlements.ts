@@ -30,6 +30,14 @@ export type EntitlementsMap = Record<string, EntitlementValue>;
  */
 export interface EntitlementsExtras {
     storageUsedBytes?: number | null;
+    /**
+     * Storage shared within the organization the subject belongs to; absent when the organization has none. A file has to
+     * fit both this and the limits of the subject. `null` means no limit and an unknown usage respectively.
+     */
+    organizationStorage?: {
+        limitBytes: number | null;
+        usedBytes: number | null;
+    };
 }
 
 /**

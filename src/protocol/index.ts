@@ -254,10 +254,12 @@ import {Organization, OrganizationSpace} from "./schemes/Organization";
 import {OrganizationUser} from "./schemes/OrganizationUser";
 import {Organizations} from "./schemes/events/Organizations";
 import {OrganizationUsers} from "./schemes/events/OrganizationUsers";
+import {OrganizationStorage, OrganizationStorageUser} from "./schemes/events/OrganizationStorage";
 import {CreateOrganization} from "./schemes/commands/CreateOrganization";
 import {SetSpaceOrganization} from "./schemes/commands/SetSpaceOrganization";
 import {GetOrganizations} from "./schemes/commands/GetOrganizations";
 import {GetOrganizationUsers} from "./schemes/commands/GetOrganizationUsers";
+import {GetOrganizationStorage} from "./schemes/commands/GetOrganizationStorage";
 import {UpdateOrganizationUser} from "./schemes/commands/UpdateOrganizationUser";
 import {DeleteOrganizationUser} from "./schemes/commands/DeleteOrganizationUser";
 import {AuditAction, AuditLogChange, AuditLogEntry} from "./schemes/AuditLogEntry";
@@ -466,6 +468,8 @@ export type {
     SpaceAdmissionsCreated,
     Organizations,
     OrganizationUsers,
+    OrganizationStorage,
+    OrganizationStorageUser,
     // commands
     AssignRole,
     GetMessages,
@@ -573,6 +577,7 @@ export type {
     SetSpaceOrganization,
     GetOrganizations,
     GetOrganizationUsers,
+    GetOrganizationStorage,
     UpdateOrganizationUser,
     DeleteOrganizationUser,
     AuditLogChange,

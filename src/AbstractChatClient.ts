@@ -196,10 +196,12 @@ import {
     Organization,
     Organizations,
     OrganizationUsers,
+    OrganizationStorage,
     CreateOrganization,
     SetSpaceOrganization,
     GetOrganizations,
     GetOrganizationUsers,
+    GetOrganizationStorage,
     UpdateOrganizationUser,
     DeleteOrganizationUser,
 } from "./protocol";
@@ -335,6 +337,7 @@ export type CommandResponse<CommandType extends keyof CommandsMap> = CommandsMap
     Organization: Organization,
     Organizations: Organizations,
     OrganizationUsers: OrganizationUsers,
+    OrganizationStorage: OrganizationStorage,
     // Room events
     RoomJoined: RoomJoined,
     RoomLeft: RoomLeft,
@@ -456,6 +459,7 @@ export type CommandsMap = {
     SetSpaceOrganization: CommandDefinition<SetSpaceOrganization, EventsMap['SpaceUpdated']>,
     GetOrganizations: CommandDefinition<GetOrganizations, EventsMap['Organizations']>,
     GetOrganizationUsers: CommandDefinition<GetOrganizationUsers, EventsMap['OrganizationUsers']>,
+    GetOrganizationStorage: CommandDefinition<GetOrganizationStorage, EventsMap['OrganizationStorage']>,
     UpdateOrganizationUser: CommandDefinition<UpdateOrganizationUser, EventsMap['Ok']>,
     DeleteOrganizationUser: CommandDefinition<DeleteOrganizationUser, EventsMap['Ok']>,
      // Room commands
