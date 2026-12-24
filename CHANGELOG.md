@@ -6,13 +6,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.18.2]
+
 ### Added
 
-- `CreateSpace.plan`: the code of the plan chosen for the new space.
 - `SpaceSummary.languages`: the codes of the languages a discoverable space is listed under. An empty array means every
   language.
 - Storage shared within an organization: `GetOrganizationStorage` with its `OrganizationStorage` answer (who takes it),
   and `EntitlementsExtras.organizationStorage`.
+
+## [0.18.1]
+
+### Added
+
+- `CreateSpace.plan`: the code of the plan chosen for the new space.
 
 ### Changed
 
